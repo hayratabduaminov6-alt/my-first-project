@@ -303,12 +303,44 @@ std::ostream& operator<<(std::ostream& os, const DynamicArray<T>& arr)
     os << "]"; return os;
 }
 
-// Потоковый ввод
+
+
 template <typename T>
 std::istream& operator>>(std::istream& is, DynamicArray<T>& arr)
 {
-    int n; std::cout << "Сколько элементов ввести? "; is >> n;
-    while (arr.size > 0) arr.removeAt(arr.size - 1);
-    for (int i = 0; i < n; i++) { T value; std::cout << "Элемент " << (i + 1) << ": "; is >> value; arr.insertAt(arr.size, value); }
+    int n;
+
+    std::cout << "Сколько элементов ввести? ";
+    is >> n;
+
+    while (arr.size > 0)
+    {
+        arr.removeAt(arr.size - 1);
+    }
+
+    for (int i = 0; i < n; i++)
+    {
+        T value;
+
+        std::cout << "Элемент " << (i + 1) << ": ";
+
+        
+        if constexpr (std::is_same<T, std::string>::value)
+        {
+            std::getline(is >> std::ws, value);
+        }
+        else
+        {
+            is >> value;
+        }
+
+        arr.insertAt(arr.size, value);
+    }
+
     return is;
 }
+
+
+
+
+

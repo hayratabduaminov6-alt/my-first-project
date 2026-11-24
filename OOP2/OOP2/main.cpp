@@ -232,6 +232,29 @@ int main()
     cout << "Выводим введенный массив: "
         << customArray << endl;
 
+
+    
+    DynamicArray<int> numbers;
+
+    DynamicArray<float> decimals;
+
+    cout << "\nВводим дробные числа:" << endl;
+    cin >> decimals;
+
+    cout << "Массив дробных чисел: " << decimals << endl;
+
+
+    DynamicArray<string> words;
+
+    cout << "\nВводим строки:" << endl;
+    cin >> words;
+
+    cout << "Массив строк: " << words << endl;
+
+
+
+
+
     return 0;
 }
 
