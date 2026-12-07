@@ -8,9 +8,41 @@ using namespace std;
 
 int main()
 {
-    
 
-    cout << "========== IntArray ==========" << endl;
+    srand(time(0));
+
+    int n;
+    cout << "Введите размер масива ";
+    cin >> n;
+
+    DynamicArray<int > arr;
+
+
+    for (int i = 0;i < n;i++) {
+        arr.add(rand() % 99 + 1);
+    }
+
+    cout << "Масив ";
+    for (int i = 0;i < n;i++) {
+        cout << arr[i] << " ";
+    }
+    for (int i = 0;i < n;i++) {
+        if ((i + 1) % 3 == 0){
+            swap(arr[0], arr[2]);
+            }
+    }
+    cout << endl;
+
+
+    cout << "Масив ";
+    for (int i = 0;i < n;i++) {
+        cout << arr[i] << " ";
+    }
+
+
+
+
+
 
     // Создаем обычный массив из 7 чисел
     int rawIntArray[] = { 15, 8, 42, 8, 63, 21, 5 };

@@ -3,6 +3,46 @@
 
 #include <iostream>
 
+class BitReference {
+private:
+    unsigned char* cell; // Указатель на байт, где хранится бит
+    unsigned char mask;  // Маска с единицей на нужной позиции
+
+public:
+    BitReference(unsigned char* cellPtr, int bitPos);
+    BitReference(const BitReference& other);
+
+    bool getValue() const;
+    void setValue(bool value);
+
+    operator bool() const;
+
+    BitReference& operator=(bool value);
+    BitReference& operator=(const BitReference& other);
+
+    bool operator~() const;
+
+    bool operator&(int value) const;
+    bool operator&(const BitReference& other) const;
+    BitReference& operator&=(bool value);
+    BitReference& operator&=(const BitReference& other);
+
+    bool operator|(int value) const;
+    bool operator|(const BitReference& other) const;
+    BitReference& operator|=(bool value);
+    BitReference& operator|=(const BitReference& other);
+
+    bool operator^(int value) const;
+    bool operator^(const BitReference& other) const;
+    BitReference& operator^=(bool value);
+    BitReference& operator^=(const BitReference& other);
+
+    bool operator==(int value) const;
+    bool operator==(const BitReference& other) const;
+    bool operator!=(int value) const;
+    bool operator!=(const BitReference& other) const;
+};
+
 class BoolVector {
 private:
     unsigned char* cells; // Массив байтов (1 байт = 8 бит, без знака)
@@ -27,6 +67,27 @@ public:
     void invertBit(int index);
     void invertAll();
     int weight() const;
+
+    BoolVector& operator=(const BoolVector& other);
+    BitReference operator[](int index);
+    bool operator[](int index) const;
+
+    BoolVector operator~() const;
+
+    BoolVector operator&(const BoolVector& other) const;
+    BoolVector& operator&=(const BoolVector& other);
+
+    BoolVector operator|(const BoolVector& other) const;
+    BoolVector& operator|=(const BoolVector& other);
+
+    BoolVector operator^(const BoolVector& other) const;
+    BoolVector& operator^=(const BoolVector& other);
+
+    BoolVector operator<<(int shift) const;
+    BoolVector& operator<<=(int shift);
+
+    BoolVector operator>>(int shift) const;
+    BoolVector& operator>>=(int shift);
 
     friend std::ostream& operator<<(std::ostream& out, const BoolVector& v);
     friend std::istream& operator>>(std::istream& in, BoolVector& v);

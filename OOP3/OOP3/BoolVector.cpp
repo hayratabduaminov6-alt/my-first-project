@@ -4,6 +4,121 @@
 
 using namespace std;
 
+// ================= МЕТОДЫ КЛАССА BitReference =================
+
+BitReference::BitReference(unsigned char* cellPtr, int bitPos) {
+    cell = cellPtr;
+    mask = 1 << (7 - bitPos);
+}
+
+BitReference::BitReference(const BitReference& other) {
+    cell = other.cell;
+    mask = other.mask;
+}
+
+bool BitReference::getValue() const {
+    return (*cell & mask) != 0;
+}
+
+void BitReference::setValue(bool value) {
+    if (value) {
+        *cell |= mask;
+    }
+    else {
+        *cell &= ~mask;
+    }
+}
+
+BitReference::operator bool() const {
+    return getValue();
+}
+
+BitReference& BitReference::operator=(bool value) {
+    setValue(value);
+    return *this;
+}
+
+BitReference& BitReference::operator=(const BitReference& other) {
+    setValue(other.getValue());
+    return *this;
+}
+
+bool BitReference::operator~() const {
+    return !getValue();
+}
+
+bool BitReference::operator&(int value) const {
+    return getValue() && (value != 0);
+}
+
+bool BitReference::operator&(const BitReference& other) const {
+    return getValue() && other.getValue();
+}
+
+BitReference& BitReference::operator&=(bool value) {
+    setValue(getValue() && value);
+    return *this;
+}
+
+BitReference& BitReference::operator&=(const BitReference& other) {
+    setValue(getValue() && other.getValue());
+    return *this;
+}
+
+bool BitReference::operator|(int value) const {
+    return getValue() || (value != 0);
+}
+
+bool BitReference::operator|(const BitReference& other) const {
+    return getValue() || other.getValue();
+}
+
+BitReference& BitReference::operator|=(bool value) {
+    setValue(getValue() || value);
+    return *this;
+}
+
+BitReference& BitReference::operator|=(const BitReference& other) {
+    setValue(getValue() || other.getValue());
+    return *this;
+}
+
+bool BitReference::operator^(int value) const {
+    return getValue() != (value != 0);
+}
+
+bool BitReference::operator^(const BitReference& other) const {
+    return getValue() != other.getValue();
+}
+
+BitReference& BitReference::operator^=(bool value) {
+    setValue(getValue() != value);
+    return *this;
+}
+
+BitReference& BitReference::operator^=(const BitReference& other) {
+    setValue(getValue() != other.getValue());
+    return *this;
+}
+
+bool BitReference::operator==(int value) const {
+    return (int)getValue() == value;
+}
+
+bool BitReference::operator==(const BitReference& other) const {
+    return getValue() == other.getValue();
+}
+
+bool BitReference::operator!=(int value) const {
+    return (int)getValue() != value;
+}
+
+bool BitReference::operator!=(const BitReference& other) const {
+    return getValue() != other.getValue();
+}
+
+// ================= МЕТОДЫ КЛАССА BoolVector =================
+
 void BoolVector::clearUnusedBits() {
     int extraBits = cellCount * 8 - bitCount;
     if (cellCount > 0 && extraBits > 0) {
@@ -155,6 +270,183 @@ int BoolVector::weight() const {
         }
     }
     return count;
+}
+
+// ================= ПЕРЕГРУЗКИ ОПЕРАТОРОВ =================
+
+BoolVector& BoolVector::operator=(const BoolVector& other) {
+    if (this == &other) {
+        return *this;
+    }
+    BoolVector copy(other);
+    swap(copy);
+    return *this;
+}
+
+BitReference BoolVector::operator[](int index) {
+    int cellIndex = index / 8;
+    int bitPos = index % 8;
+    return BitReference(&cells[cellIndex], bitPos);
+}
+
+bool BoolVector::operator[](int index) const {
+    return getBit(index);
+}
+
+BoolVector BoolVector::operator~() const {
+    BoolVector result(*this);
+    result.invertAll();
+    return result;
+}
+
+BoolVector BoolVector::operator&(const BoolVector& other) const {
+    int maxBits = (bitCount > other.bitCount) ? bitCount : other.bitCount;
+    BoolVector result(maxBits, false);
+
+    for (int i = 0; i < result.cellCount; i++) {
+        unsigned char a = (i < cellCount) ? cells[i] : 0;
+        unsigned char b = (i < other.cellCount) ? other.cells[i] : 0;
+        result.cells[i] = a & b;
+    }
+    result.clearUnusedBits();
+    return result;
+}
+
+BoolVector& BoolVector::operator&=(const BoolVector& other) {
+    for (int i = 0; i < cellCount; i++) {
+        unsigned char b = (i < other.cellCount) ? other.cells[i] : 0;
+        cells[i] &= b;
+    }
+    clearUnusedBits();
+    return *this;
+}
+
+BoolVector BoolVector::operator|(const BoolVector& other) const {
+    int maxBits = (bitCount > other.bitCount) ? bitCount : other.bitCount;
+    BoolVector result(maxBits, false);
+
+    for (int i = 0; i < result.cellCount; i++) {
+        unsigned char a = (i < cellCount) ? cells[i] : 0;
+        unsigned char b = (i < other.cellCount) ? other.cells[i] : 0;
+        result.cells[i] = a | b;
+    }
+    result.clearUnusedBits();
+    return result;
+}
+
+BoolVector& BoolVector::operator|=(const BoolVector& other) {
+    for (int i = 0; i < cellCount; i++) {
+        unsigned char b = (i < other.cellCount) ? other.cells[i] : 0;
+        cells[i] |= b;
+    }
+    clearUnusedBits();
+    return *this;
+}
+
+BoolVector BoolVector::operator^(const BoolVector& other) const {
+    int maxBits = (bitCount > other.bitCount) ? bitCount : other.bitCount;
+    BoolVector result(maxBits, false);
+
+    for (int i = 0; i < result.cellCount; i++) {
+        unsigned char a = (i < cellCount) ? cells[i] : 0;
+        unsigned char b = (i < other.cellCount) ? other.cells[i] : 0;
+        result.cells[i] = a ^ b;
+    }
+    result.clearUnusedBits();
+    return result;
+}
+
+BoolVector& BoolVector::operator^=(const BoolVector& other) {
+    for (int i = 0; i < cellCount; i++) {
+        unsigned char b = (i < other.cellCount) ? other.cells[i] : 0;
+        cells[i] ^= b;
+    }
+    clearUnusedBits();
+    return *this;
+}
+
+BoolVector& BoolVector::operator<<=(int shift) {
+    if (shift <= 0 || bitCount == 0) {
+        return *this;
+    }
+    if (shift >= bitCount) {
+        setAll(false);
+        return *this;
+    }
+
+    int byteShift = shift / 8;
+    int bitShift = shift % 8;
+
+    if (byteShift > 0) {
+        for (int i = 0; i < cellCount; i++) {
+            if (i + byteShift < cellCount) {
+                cells[i] = cells[i + byteShift];
+            }
+            else {
+                cells[i] = 0;
+            }
+        }
+    }
+
+    if (bitShift > 0) {
+        for (int i = 0; i < cellCount; i++) {
+            cells[i] = cells[i] << bitShift;
+            if (i + 1 < cellCount) {
+                cells[i] |= cells[i + 1] >> (8 - bitShift);
+            }
+        }
+    }
+
+    clearUnusedBits();
+    return *this;
+}
+
+BoolVector BoolVector::operator<<(int shift) const {
+    BoolVector result(*this);
+    result <<= shift;
+    return result;
+}
+
+BoolVector& BoolVector::operator>>=(int shift) {
+    if (shift <= 0 || bitCount == 0) {
+        return *this;
+    }
+    if (shift >= bitCount) {
+        setAll(false);
+        return *this;
+    }
+
+    int byteShift = shift / 8;
+    int bitShift = shift % 8;
+
+    if (byteShift > 0) {
+        for (int i = cellCount - 1; i >= 0; i--) {
+            if (i - byteShift >= 0) {
+                cells[i] = cells[i - byteShift];
+            }
+            else {
+                cells[i] = 0;
+            }
+        }
+    }
+
+    if (bitShift > 0) {
+        for (int i = cellCount - 1; i >= 0; i--) {
+            cells[i] = cells[i] >> bitShift;
+            if (i - 1 >= 0) {
+                cells[i] |= cells[i - 1] << (8 - bitShift);
+            }
+        }
+    }
+
+    clearUnusedBits();
+    return *this;
+}
+
+BoolVector BoolVector::operator>>(int shift) const {
+    BoolVector result(*this);
+    result >>= shift;
+    return result;
 }
 
 ostream& operator<<(ostream& out, const BoolVector& v) {
