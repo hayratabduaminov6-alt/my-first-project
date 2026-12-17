@@ -43,7 +43,7 @@ BoolMatrix::BoolMatrix(const BoolMatrix& other) {
 BoolMatrix::~BoolMatrix() {
 }
 
-// ================= РАЗМЕРЫ, ОБМЕН И ВЕС =================
+// ================= РАЗМЕРЫ И ОБМЕН =================
 
 int BoolMatrix::getRows() const {
     return rows.getSize();
@@ -61,6 +61,8 @@ void BoolMatrix::swap(BoolMatrix& other) {
     other.colCount = tempCols;
 }
 
+// ================= ВЕС И ОПЕРАЦИИ НАД ВСЕМИ СТРОКАМИ =================
+
 int BoolMatrix::weight() const {
     int total = 0;
     for (int i = 0; i < getRows(); i++) {
@@ -74,6 +76,30 @@ int BoolMatrix::rowWeight(int row) const {
         return 0;
     }
     return rows[row].weight();
+}
+
+BoolVector BoolMatrix::conjunctionAllRows() const {
+    if (getRows() == 0) {
+        return BoolVector();
+    }
+
+    BoolVector result = rows[0];
+    for (int i = 1; i < getRows(); i++) {
+        result &= rows[i];
+    }
+    return result;
+}
+
+BoolVector BoolMatrix::disjunctionAllRows() const {
+    if (getRows() == 0) {
+        return BoolVector();
+    }
+
+    BoolVector result = rows[0];
+    for (int i = 1; i < getRows(); i++) {
+        result |= rows[i];
+    }
+    return result;
 }
 
 // ================= ИЗМЕНЕНИЕ БИТ В СТРОКЕ =================
@@ -106,6 +132,90 @@ void BoolMatrix::setBits(int row, int startCol, int count, bool value) {
         return;
     }
     rows[row].setBits(startCol, count, value);
+}
+
+// ================= ПЕРЕГРУЗКИ ОПЕРАТОРОВ =================
+
+BoolMatrix& BoolMatrix::operator=(const BoolMatrix& other) {
+    if (this == &other) {
+        return *this;
+    }
+    rows = other.rows;
+    colCount = other.colCount;
+    return *this;
+}
+
+BoolVector& BoolMatrix::operator[](int row) {
+    return rows[row];
+}
+
+const BoolVector& BoolMatrix::operator[](int row) const {
+    return rows[row];
+}
+
+BoolMatrix BoolMatrix::operator~() const {
+    BoolMatrix result(*this);
+    for (int i = 0; i < result.getRows(); i++) {
+        result.rows[i].invertAll();
+    }
+    return result;
+}
+
+BoolMatrix BoolMatrix::operator&(const BoolMatrix& other) const {
+    int minRows = (getRows() < other.getRows()) ? getRows() : other.getRows();
+    BoolMatrix result;
+
+    for (int i = 0; i < minRows; i++) {
+        result.rows.add(rows[i] & other.rows[i]);
+    }
+    result.colCount = (minRows > 0) ? result.rows[0].getLength() : 0;
+    return result;
+}
+
+BoolMatrix& BoolMatrix::operator&=(const BoolMatrix& other) {
+    int minRows = (getRows() < other.getRows()) ? getRows() : other.getRows();
+    for (int i = 0; i < minRows; i++) {
+        rows[i] &= other.rows[i];
+    }
+    return *this;
+}
+
+BoolMatrix BoolMatrix::operator|(const BoolMatrix& other) const {
+    int minRows = (getRows() < other.getRows()) ? getRows() : other.getRows();
+    BoolMatrix result;
+
+    for (int i = 0; i < minRows; i++) {
+        result.rows.add(rows[i] | other.rows[i]);
+    }
+    result.colCount = (minRows > 0) ? result.rows[0].getLength() : 0;
+    return result;
+}
+
+BoolMatrix& BoolMatrix::operator|=(const BoolMatrix& other) {
+    int minRows = (getRows() < other.getRows()) ? getRows() : other.getRows();
+    for (int i = 0; i < minRows; i++) {
+        rows[i] |= other.rows[i];
+    }
+    return *this;
+}
+
+BoolMatrix BoolMatrix::operator^(const BoolMatrix& other) const {
+    int minRows = (getRows() < other.getRows()) ? getRows() : other.getRows();
+    BoolMatrix result;
+
+    for (int i = 0; i < minRows; i++) {
+        result.rows.add(rows[i] ^ other.rows[i]);
+    }
+    result.colCount = (minRows > 0) ? result.rows[0].getLength() : 0;
+    return result;
+}
+
+BoolMatrix& BoolMatrix::operator^=(const BoolMatrix& other) {
+    int minRows = (getRows() < other.getRows()) ? getRows() : other.getRows();
+    for (int i = 0; i < minRows; i++) {
+        rows[i] ^= other.rows[i];
+    }
+    return *this;
 }
 
 // ================= ВВОД И ВЫВОД =================

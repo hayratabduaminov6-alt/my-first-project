@@ -5,8 +5,7 @@
 using namespace std;
 
 int main() {
-    
-
+  
     const char* raw1[] = {
         "10110",
         "11010",
@@ -25,18 +24,32 @@ int main() {
     cout << "Первая матрица (" << firstMatrix.getRows() << "x" << firstMatrix.getCols() << "):\n";
     cout << firstMatrix << "\n";
     cout << "Вес первой матрицы (всего единиц): " << firstMatrix.weight() << "\n";
-    cout << "Вес 1-й строки: " << firstMatrix.rowWeight(1) << "\n\n";
+    cout << "Вес 1-й строки: " << firstMatrix.rowWeight(1) << "\n";
+    cout << "Конъюнкция всех строк (&): " << firstMatrix.conjunctionAllRows() << "\n";
+    cout << "Дизъюнкция всех строк (|): " << firstMatrix.disjunctionAllRows() << "\n\n";
 
+    cout << "Вторая матрица:\n" << secondMatrix << "\n";
     cout << "Матрица 2x4 из единиц:\n" << onesMatrix << "\n";
+
+    cout << "Построчное И (&):\n" << (firstMatrix & secondMatrix) << "\n";
+    cout << "Построчное ИЛИ (|):\n" << (firstMatrix | secondMatrix) << "\n";
+    cout << "Построчное XOR (^):\n" << (firstMatrix ^ secondMatrix) << "\n";
+    cout << "Инверсия первой матрицы (~):\n" << (~firstMatrix) << "\n";
 
     firstMatrix.invertBit(0, 1);
     firstMatrix.invertBits(1, 2, 3);
     firstMatrix.setBit(2, 1, true);
     firstMatrix.setBits(2, 2, 2, false);
+    firstMatrix[0][4] = 1;
     cout << "Первая матрица после изменений:\n" << firstMatrix << "\n";
 
     firstMatrix.swap(secondMatrix);
     cout << "После обмена местами (swap), теперь в первой матрице:\n" << firstMatrix << "\n";
+
+    BoolMatrix userMatrix;
+    cin >> userMatrix;
+    cout << "Вы ввели матрицу (" << userMatrix.getRows() << "x" << userMatrix.getCols() << "):\n";
+    cout << userMatrix;
 
     return 0;
 }
