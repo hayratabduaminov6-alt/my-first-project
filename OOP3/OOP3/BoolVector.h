@@ -12,9 +12,12 @@ public:
     BitReference(unsigned char* cellPtr, int bitPos);
     BitReference(const BitReference& other);
 
+
+
+
     bool getValue() const;
     void setValue(bool value);
-
+   
     operator bool() const;
 
     BitReference& operator=(bool value);
@@ -41,6 +44,8 @@ public:
     bool operator==(const BitReference& other) const;
     bool operator!=(int value) const;
     bool operator!=(const BitReference& other) const;
+
+    unsigned long long toDecimal() const;
 };
 
 class BoolVector {
@@ -48,16 +53,21 @@ private:
     unsigned char* cells; // Массив байтов (1 байт = 8 бит, без знака)
     int bitCount;         // Количество бит в векторе
     int cellCount;        // Количество выделенных байтов
-
+    
     void clearUnusedBits();
 
 public:
+
+   
+
+
     BoolVector();
     BoolVector(int length, bool value);
     BoolVector(const char* str);
     BoolVector(const BoolVector& other);
     ~BoolVector();
-
+  
+    
     int getLength() const;
     void swap(BoolVector& other);
     bool getBit(int index) const;
@@ -67,6 +77,14 @@ public:
     void invertBit(int index);
     void invertAll();
     int weight() const;
+    void revers();
+    
+    void onefirst();
+    void onelast();
+    int foundzero() const;
+    void pamir();
+    BoolVector Vector(const int* index) const;
+
 
     BoolVector& operator=(const BoolVector& other);
     BitReference operator[](int index);
@@ -91,6 +109,12 @@ public:
 
     friend std::ostream& operator<<(std::ostream& out, const BoolVector& v);
     friend std::istream& operator>>(std::istream& in, BoolVector& v);
+
+    unsigned long long Vector() const;
+
+ 
 };
+
+
 
 #endif

@@ -7,12 +7,14 @@ using namespace std;
 int main() {
 
 
+
+
     BoolVector firstVector("1011001110");
+    cout << "первый вектор " << firstVector << endl;
     BoolVector secondVector("1100110011");
     BoolVector allOnes(8, true);
     BoolVector copyVector(firstVector);
 
-    cout << "Первый вектор: " << firstVector << "\n";
     cout << "Длина первого вектора: " << firstVector.getLength() << "\n";
     cout << "Вес первого вектора: " << firstVector.weight() << "\n";
     cout << "Второй вектор: " << secondVector << "\n";
@@ -53,5 +55,47 @@ int main() {
         << " (длина: " << userVector.getLength()
         << ", вес: " << userVector.weight() << ")\n";
 
+
+    firstVector.onefirst();
+
+    cout << "все 1 на первом месие " << firstVector << endl;
+    
+    firstVector.onelast();
+    cout << " все 1 с зади " << firstVector << endl;
+
+   
+    cout << "Найти нул " << firstVector.foundzero() << endl;
+
+
+    firstVector.pamir();
+    cout << "перевернуть чувака " << firstVector << endl;
+
+
+    
+    cout << " масив в двоичном виде " << firstVector.Vector() << endl;
+
+    BoolVector v1 = ("110011");
+    int  arr[] = { 1,2,3,1,2 };
+    cout << "1 " << v1.Vector(arr);
     return 0;
+
+
+
+
+   
+
+   
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

@@ -5,39 +5,71 @@
 #include "Temple_array.h"
 
 using namespace std;
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include "Temple_array.h" // <-- Класс подключен
+
+using namespace std;
+
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include "Temple_array.h" // <-- Класс подключен
+
+using namespace std;
 
 int main()
 {
-
     srand(time(0));
 
     int n;
-    cout << "Введите размер масива ";
+    cout << "Введите размер массива: ";
     cin >> n;
 
-    DynamicArray<int > arr;
+    DynamicArray<double> arr;
 
-
-    for (int i = 0;i < n;i++) {
-        arr.add(rand() % 99 + 1);
+    // 1. Заполняем случайными числами
+    for (int i = 0; i < n; i++) {
+        double randomNumber = ((double)rand() / RAND_MAX * 100.0) - 50.0;
+        arr.add(randomNumber);
     }
 
-    cout << "Масив ";
-    for (int i = 0;i < n;i++) {
+    // 2. Выводим массив
+    cout << "\nМассив: ";
+    for (int i = 0; i < n; i++) {
         cout << arr[i] << " ";
-    }
-    for (int i = 0;i < n;i++) {
-        if ((i + 1) % 3 == 0){
-            swap(arr[0], arr[2]);
-            }
     }
     cout << endl;
 
+    // 3. Поиск максимума и минимума
+    double max_val = -999.0;
+    double min_val = 9999.0; 
 
-    cout << "Масив ";
-    for (int i = 0;i < n;i++) {
-        cout << arr[i] << " ";
+    for (int i = 0; i < n; i++) {
+        if (arr[i] < 0 && arr[i] > max_val) {
+            max_val = arr[i];
+        }
+        if (arr[i] > 0 && arr[i] < min_val) {
+            min_val = arr[i];
+        }
     }
+
+    // 4. Вывод
+    cout << "\nМаксимальное среди отрицательных: " << max_val << endl;
+    cout << "Минимальное среди положительных:  " << min_val << endl;
+
+ 
+
+
+
+
+
+
+
+
+
+
 
 
 
