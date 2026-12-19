@@ -17,7 +17,7 @@ public:
 
     bool getValue() const;
     void setValue(bool value);
-   
+
     operator bool() const;
 
     BitReference& operator=(bool value);
@@ -53,12 +53,12 @@ private:
     unsigned char* cells; // Массив байтов (1 байт = 8 бит, без знака)
     int bitCount;         // Количество бит в векторе
     int cellCount;        // Количество выделенных байтов
-    
+
     void clearUnusedBits();
 
 public:
 
-   
+
 
 
     BoolVector();
@@ -66,8 +66,8 @@ public:
     BoolVector(const char* str);
     BoolVector(const BoolVector& other);
     ~BoolVector();
-  
-    
+
+
     int getLength() const;
     void swap(BoolVector& other);
     bool getBit(int index) const;
@@ -77,13 +77,9 @@ public:
     void invertBit(int index);
     void invertAll();
     int weight() const;
-    void revers();
     
-    void onefirst();
-    void onelast();
-    int foundzero() const;
-    void pamir();
-    BoolVector Vector(const int* index) const;
+
+    
 
 
     BoolVector& operator=(const BoolVector& other);
@@ -112,7 +108,7 @@ public:
 
     unsigned long long Vector() const;
 
- 
+
 };
 
 

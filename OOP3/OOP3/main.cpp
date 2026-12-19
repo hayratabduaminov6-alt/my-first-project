@@ -56,35 +56,11 @@ int main() {
         << ", вес: " << userVector.weight() << ")\n";
 
 
-    firstVector.onefirst();
-
-    cout << "все 1 на первом месие " << firstVector << endl;
-    
-    firstVector.onelast();
-    cout << " все 1 с зади " << firstVector << endl;
-
-   
-    cout << "Найти нул " << firstVector.foundzero() << endl;
-
-
-    firstVector.pamir();
-    cout << "перевернуть чувака " << firstVector << endl;
-
-
-    
-    cout << " масив в двоичном виде " << firstVector.Vector() << endl;
-
-    BoolVector v1 = ("110011");
-    int  arr[] = { 1,2,3,1,2 };
-    cout << "1 " << v1.Vector(arr);
-    return 0;
 
 
 
 
-   
 
-   
 
 
 

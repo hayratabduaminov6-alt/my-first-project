@@ -467,56 +467,6 @@ istream& operator>>(istream& in, BoolVector& v) {
 
 
 
-void BoolVector::onefirst() {
-    int one = weight();
-    setAll(false);
-    setBits(0,one, true);
-
-}
-
-
-void BoolVector::onelast() {
-    int one = weight();
-    setAll(false);
-    setBits(bitCount - one, one, true);
-}
-
-
-int BoolVector::foundzero() const {
-    return  bitCount - weight();
-}
-
-
-void BoolVector::pamir() {
-    for (int i = 0;i < bitCount / 2;i++) {
-        if (getBit(i) != getBit(bitCount - i - 1)) {
-            invertBit(i);
-            invertBit(bitCount - i - 1);
-        }
-    }
-}
-
-unsigned long long BoolVector::Vector() const {
-    unsigned long long result = 0;
-    for (int i = 0;i < bitCount;i++) {
-        result = result * 2;
-        if (getBit(i) == 1) {
-            result = result + 1;
-        }
-    }
-    return result;
-}
-
-
-
-BoolVector BoolVector::Vector(const int* index) const {
-    BoolVector result(bitCount, false);
-    for (int i = 0;i < bitCount;i++) {
-        result.setBit(i, getBit(index[i]));
-
-    }
-    return result;
-}
 
 
 
@@ -529,11 +479,6 @@ BoolVector BoolVector::Vector(const int* index) const {
 
 
 
-
-
-
-
-  
 
 
 
