@@ -13,6 +13,8 @@ private:
 
 public:
     // Конструкторы и деструктор
+
+    void swapCols(int col1, int col2); // Поменять местами два столбца
     BoolMatrix();                                           
     BoolMatrix(int rowCount, int cols, bool value);          
     BoolMatrix(const char* const* charMatrix, int rowCount); 

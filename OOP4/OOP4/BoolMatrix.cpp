@@ -247,3 +247,12 @@ istream& operator>>(istream& in, BoolMatrix& m) {
     m.swap(temp);
     return in;
 }
+
+void BoolMatrix::swapCols(int col1, int col2) {
+    for (int i = 0; i < getRows(); i++) {
+        if (rows[i].getBit(col1) != rows[i].getBit(col2)) {
+            rows[i].invertBit(col1);
+            rows[i].invertBit(col2);
+        }
+    }
+}

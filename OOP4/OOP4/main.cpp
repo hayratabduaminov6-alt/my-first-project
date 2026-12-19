@@ -51,5 +51,27 @@ int main() {
     cout << "Вы ввели матрицу (" << userMatrix.getRows() << "x" << userMatrix.getCols() << "):\n";
     cout << userMatrix;
 
+
+    firstMatrix.swapCols(0, 4);
+    cout << "После обмена 0-го и 4-го столбцов:\n" << firstMatrix << "\n";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     return 0;
 }
