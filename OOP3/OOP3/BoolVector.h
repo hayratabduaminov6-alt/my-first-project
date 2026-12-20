@@ -45,7 +45,7 @@ public:
     bool operator!=(int value) const;
     bool operator!=(const BitReference& other) const;
 
-    unsigned long long toDecimal() const;
+   
 };
 
 class BoolVector {
