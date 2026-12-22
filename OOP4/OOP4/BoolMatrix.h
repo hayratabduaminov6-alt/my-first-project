@@ -14,17 +14,22 @@ private:
 public:
     // Конструкторы и деструктор
 
-    void swapCols(int col1, int col2); // Поменять местами два столбца
+    void swap(int col1, int col2);
     BoolMatrix();                                           
     BoolMatrix(int rowCount, int cols, bool value);          
     BoolMatrix(const char* const* charMatrix, int rowCount); 
     BoolMatrix(const BoolMatrix& other);                     
-    ~BoolMatrix();                                           
+    ~BoolMatrix();                   
+
+    
+
 
     // Размеры и обмен
     int getRows() const;            
     int getCols() const;           
     void swap(BoolMatrix& other);   
+    void shiftUp(int k);
+    void shiftDown(int k);
 
     // Вес и операции над всеми строками
     int weight() const;                    

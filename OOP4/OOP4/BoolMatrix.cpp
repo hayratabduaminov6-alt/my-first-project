@@ -248,11 +248,29 @@ istream& operator>>(istream& in, BoolMatrix& m) {
     return in;
 }
 
-void BoolMatrix::swapCols(int col1, int col2) {
-    for (int i = 0; i < getRows(); i++) {
-        if (rows[i].getBit(col1) != rows[i].getBit(col2)) {
-            rows[i].invertBit(col1);
-            rows[i].invertBit(col2);
-        }
+
+
+
+void BoolMatrix::shiftUp(int k) {
+    for (int i = 0;i < getRows() - 1;i++) {
+        rows[i].swap(rows[i + 1]);
+    }
+}
+void BoolMatrix::shiftDown(int k) {
+   for(int i = getRows()- 1;i>0;i--){
+        rows[i].swap(rows[i-1]);
+    }
+}
+
+
+
+
+
+void BoolMatrix::swap(int col1, int col2) {
+    for (int i = 0;i < getRows();i++) {
+        bool temp = rows[i][col1];
+        rows[i][col1] = rows[i][col2];
+        rows[i][col2] = temp;
+
     }
 }
