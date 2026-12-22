@@ -464,14 +464,61 @@ istream& operator>>(istream& in, BoolVector& v) {
     v.swap(temp);
     return in;
 }
+ 
+
+int BoolVector::zero() const{
+    return weight() == bitCount - weight();
+}
+
+ void BoolVector::revers() {
+     for (int i = 0;i < bitCount /2;i++) {
+         if (getBit(i) != getBit(bitCount - i - 1)) {
+             invertBit(i);
+             invertBit(bitCount - i - 1);
+         }
+         
+     }
+
+}
 
 
+ BoolVector BoolVector::masiv(const int* index) const {
+     BoolVector result(bitCount, false);
+     for (int i = 0;i < bitCount;i++) {
+         result.setBit(i, getBit(index[i]));
+     }
+     return result;
+ }
+
+ int BoolVector::Vector() const {
+     int result = 0;
+     for (int i = 0;i < bitCount;i++) {
+         result = result * 2 + getBit(i);
+     }
+     return result;
+ }
+
+ void BoolVector::onefirst() {
+     int one = weight();
+      setAll(false);
+      setBits(0, one, true);
+
+ }
+
+ int BoolVector::Desyat() const {
+     int result = 0;
+     for (int i = 0;i < bitCount;i++) {
+         result = result * 2 + getBit(i);
+     }
+     return result;
+ }
+
+ int BoolVector::hammingDistance(const BoolVector& other) const {
+     return (*this ^ other).weight();
+ }
 
 
-
-
-
-
+ 
 
 
 

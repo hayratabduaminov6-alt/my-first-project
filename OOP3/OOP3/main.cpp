@@ -11,6 +11,8 @@ int main() {
 
     BoolVector firstVector("1011001110");
     cout << "первый вектор " << firstVector << endl;
+
+
     BoolVector secondVector("1100110011");
     BoolVector allOnes(8, true);
     BoolVector copyVector(firstVector);
@@ -55,23 +57,27 @@ int main() {
         << " (длина: " << userVector.getLength()
         << ", вес: " << userVector.weight() << ")\n";
 
+   
+    cout << "13. Уравновешен? (если да то 1 а если нет то 0)  " << firstVector.zero() << "\n";
 
 
 
 
+   BoolVector v1 ("(1111011)");
+    int arr1[] = { 1,2,3,1,1,2,1 };
+    cout << "1 " << v1.masiv(arr1) << endl;
 
 
 
+    cout << " масив " << firstVector.Vector() << endl; 
+    firstVector.onefirst();
+    cout << "Все 1 в начало " << firstVector << endl; 
+
+    cout << "масив " << firstVector.Desyat() << endl;
 
 
+    cout << "Расстояние Хэмминга: " << firstVector.hammingDistance(secondVector) << "\n";
 
-
-
-
-
-
-
-
-
+    
 
 }

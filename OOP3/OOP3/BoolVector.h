@@ -77,11 +77,13 @@ public:
     void invertBit(int index);
     void invertAll();
     int weight() const;
-    
-
-    
-
-
+    int zero() const;
+    void revers();
+    void onefirst();
+    int Vector() const;
+    int Desyat()const;
+    int hammingDistance(const BoolVector& other) const; // Расстояние Хэмминга
+    int pamir(const BoolVector& other) const;
     BoolVector& operator=(const BoolVector& other);
     BitReference operator[](int index);
     bool operator[](int index) const;
@@ -105,8 +107,8 @@ public:
 
     friend std::ostream& operator<<(std::ostream& out, const BoolVector& v);
     friend std::istream& operator>>(std::istream& in, BoolVector& v);
-
-    unsigned long long Vector() const;
+    BoolVector masiv(const int* index) const;
+   
 
 
 };
